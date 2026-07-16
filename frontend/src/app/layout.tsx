@@ -3,10 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ledger Commerce",
-    template: "%s | Ledger Commerce",
+    default: "P10Shop",
+    template: "%s | P10Shop",
   },
-  description: "A focused commerce administration workspace.",
+  description: "P10Shop storefront and administration workspace.",
 };
 
 export default function RootLayout({

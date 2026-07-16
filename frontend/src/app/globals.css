@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Ledger design system — one identity across storefront and admin.
+  /* P10Shop design system — one identity across storefront and admin.
      Surfaces differ in density, not in language. */
   --paper: #faf9f6; /* warm off-white ground */
   --paper-deep: #efece6; /* studio image field / recessed surfaces */

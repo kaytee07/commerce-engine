@@ -28,7 +28,7 @@ export function AdminShell({
         <div>
           <Link className="admin-wordmark admin-shell-wordmark" href="/admin">
             <span className="admin-wordmark-mark">L</span>
-            <span>Ledger</span>
+            <span>P10Shop</span>
           </Link>
           <nav className="admin-nav" aria-label="Admin navigation">
             <p>Workspace</p>
@@ -79,7 +79,7 @@ export function AdminShell({
         <header className="admin-topbar">
           <Link className="admin-mobile-wordmark" href="/admin">
             <span className="admin-wordmark-mark">L</span>
-            <strong>Ledger</strong>
+            <strong>P10Shop</strong>
           </Link>
           <div className="admin-topbar-status">
             <span className="admin-status-dot" aria-hidden="true" />

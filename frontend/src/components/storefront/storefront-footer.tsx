@@ -6,7 +6,7 @@ export function StorefrontFooter() {
       <div className="storefront-footer-cols">
         <div className="storefront-footer-brand">
           <Link className="storefront-footer-wordmark" href="/">
-            Ledger
+            P10Shop
           </Link>
           <p>
             Everyday goods, thoughtfully sourced. Browse the catalog and check
@@ -28,7 +28,7 @@ export function StorefrontFooter() {
         </div>
       </div>
       <div className="storefront-footer-legal">
-        <p>&copy; {new Date().getFullYear()} Ledger Commerce.</p>
+        <p>&copy; {new Date().getFullYear()} P10Shop.</p>
       </div>
     </footer>
   );

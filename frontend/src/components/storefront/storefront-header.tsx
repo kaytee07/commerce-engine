@@ -24,7 +24,7 @@ export async function StorefrontHeader() {
             <Link href="/categories">Shop all</Link>
           </nav>
           <Link className="storefront-wordmark" href="/">
-            Ledger
+            P10Shop
           </Link>
           <nav className="storefront-header-actions" aria-label="Account">
             <Link href="/orders/lookup">Orders</Link>

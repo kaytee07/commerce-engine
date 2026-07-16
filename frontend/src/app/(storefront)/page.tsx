@@ -37,7 +37,7 @@ export default async function HomePage() {
       <section className="storefront-hero">
         <ProductMediaPlaceholder className="storefront-hero-visual" />
         <div className="storefront-hero-content">
-          <p className="storefront-eyebrow">Ledger Commerce</p>
+          <p className="storefront-eyebrow">P10Shop</p>
           <h1>Everyday goods, thoughtfully sourced</h1>
           <p className="storefront-hero-copy">
             Browse our current categories and featured products.

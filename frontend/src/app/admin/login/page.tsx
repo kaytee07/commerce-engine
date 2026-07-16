@@ -28,13 +28,13 @@ export default async function AdminLoginPage({
   return (
     <main className="admin-login-page">
       <section className="admin-login-story" aria-label="Administration overview">
-        <Link className="admin-wordmark" href="/" aria-label="Ledger home">
+        <Link className="admin-wordmark" href="/" aria-label="P10Shop home">
           <span className="admin-wordmark-mark">L</span>
-          <span>Ledger Commerce</span>
+          <span>P10Shop</span>
         </Link>
 
         <div className="admin-login-copy">
-          <p className="admin-eyebrow">Commerce, clearly managed</p>
+          <p className="admin-eyebrow">P10Shop, clearly managed</p>
           <h1>
             A quieter place
             <br />
@@ -58,7 +58,7 @@ export default async function AdminLoginPage({
       <section className="admin-login-panel">
         <div className="admin-login-card">
           <div className="admin-login-heading">
-            <p className="admin-mobile-brand">Ledger Commerce</p>
+            <p className="admin-mobile-brand">P10Shop</p>
             <h2>Welcome back</h2>
             <p>Sign in with your administrator account.</p>
           </div>
