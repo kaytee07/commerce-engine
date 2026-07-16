@@ -14,6 +14,11 @@ This file is normative. If implementation conflicts with this file, implementati
 ## Product Goal
 Build a lean full-stack ecommerce MVP in this repository using Next.js for both customer-facing and backend/admin systems.
 
+## Product Domain
+The store sells clothing/apparel. It is not a grocery, produce, or fresh-food store.
+
+Any fruit, produce, or grocery-themed category and product data (e.g. a "Fresh Fruit" category or "Organic Mango" product) seen anywhere in this repository is placeholder/test data only, created during early scaffolding and verification passes before the actual product domain was confirmed. It carries no business meaning and should not inform category taxonomy, product attributes, or catalog UX decisions. Future seed data, fixtures, and demo content should use clothing/apparel examples (e.g. categories like "T-Shirts", "Outerwear"; products like a specific shirt or jacket).
+
 ## Product Source Context
 The MVP scope is informed by:
 - `../ecommerce-engine`

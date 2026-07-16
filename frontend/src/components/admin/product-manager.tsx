@@ -50,6 +50,45 @@ async function productRequest<T>(url: string, init?: RequestInit) {
   return result.data;
 }
 
+async function uploadProductImage(productId: string, image: File, altText: string) {
+  const upload = await productRequest<{
+    uploadUrl: string;
+    storageKey: string;
+    publicUrl: string;
+    expiresInSeconds: number;
+  }>(`/api/admin/products/${productId}/images/presign`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      contentType: image.type,
+      sizeBytes: image.size,
+    }),
+  });
+
+  const uploadResponse = await fetch(upload.uploadUrl, {
+    method: "PUT",
+    headers: {
+      "content-type": image.type,
+    },
+    body: image,
+  });
+
+  if (!uploadResponse.ok) {
+    throw new Error("The product image could not be uploaded to storage.");
+  }
+
+  return productRequest<Product>(`/api/admin/products/${productId}/images`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      storageKey: upload.storageKey,
+      contentType: image.type,
+      sizeBytes: image.size,
+      altText,
+    }),
+  });
+}
+
 export function ProductManager({
   initialProducts,
   categories,
@@ -112,6 +151,7 @@ export function ProductManager({
     ).trim();
     const compareAt = String(formData.get("compareAtAmount") || "").trim();
     const categoryId = String(formData.get("categoryId") || "").trim();
+    const image = formData.get("image");
 
     const payload = {
       name: String(formData.get("name") || ""),
@@ -166,6 +206,10 @@ export function ProductManager({
         },
       );
       replaceProduct(product);
+      if (image instanceof File && image.size > 0) {
+        product = await uploadProductImage(product.id, image, product.name);
+        replaceProduct(product);
+      }
       setNotice(`${product.name} was ${wasCreate ? "created" : "updated"}.`);
 
       setEditor(null);
@@ -304,9 +348,17 @@ export function ProductManager({
             products.map((product) => (
               <article className="admin-product-row" key={product.id}>
                 <div className="admin-category-identity">
-                  <span aria-hidden="true">
-                    {product.name.charAt(0).toUpperCase()}
-                  </span>
+                  {product.primaryImage ? (
+                    <img
+                      className="admin-product-thumb"
+                      src={product.primaryImage.url}
+                      alt=""
+                    />
+                  ) : (
+                    <span aria-hidden="true">
+                      {product.name.charAt(0).toUpperCase()}
+                    </span>
+                  )}
                   <div>
                     <strong>{product.name}</strong>
                     <small>{product.sku}</small>
@@ -555,6 +607,26 @@ export function ProductManager({
                   min={0}
                   step="1"
                   defaultValue={editor.product?.lowStockThreshold ?? 5}
+                />
+              </div>
+              <div className="admin-field">
+                <div className="admin-field-heading">
+                  <label htmlFor="product-image">Product image</label>
+                  <span>JPEG, PNG, WebP, or GIF up to 5 MB</span>
+                </div>
+                {editor.product?.primaryImage ? (
+                  <div className="admin-product-image-preview">
+                    <img
+                      src={editor.product.primaryImage.url}
+                      alt={editor.product.primaryImage.altText || ""}
+                    />
+                  </div>
+                ) : null}
+                <input
+                  id="product-image"
+                  name="image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
                 />
               </div>
 

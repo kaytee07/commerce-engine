@@ -23,6 +23,31 @@ enum ProductStatus {
   ARCHIVED
 }
 
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  CANCELLED
+  FAILED
+}
+
+enum FulfillmentStatus {
+  UNFULFILLED
+  FULFILLED
+}
+
+enum PaymentSessionStatus {
+  INITIATED
+  COMPLETED
+  FAILED
+}
+
+enum AnalyticsEventType {
+  PRODUCT_VIEWED
+  ADDED_TO_CART
+  CHECKOUT_STARTED
+  ORDER_PLACED
+}
+
 model AdminUser {
   id              String         @id @default(cuid())
   email           String         @unique
@@ -89,6 +114,8 @@ model Product {
   updatedBy        AdminUser      @relation("ProductUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
   inventory        InventoryItem?
   images           ProductImage[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
 
   @@index([status, updatedAt])
   @@index([categoryId, status])
@@ -123,4 +150,93 @@ model ProductImage {
   product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId, sortOrder])
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  tokenHash String     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  productId String
+  quantity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId])
+  @@index([cartId])
+  @@index([productId])
+}
+
+model Order {
+  id                 String            @id @default(cuid())
+  status             OrderStatus       @default(PENDING_PAYMENT)
+  fulfillmentStatus  FulfillmentStatus @default(UNFULFILLED)
+  customerEmail      String
+  customerPhone      String?
+  shippingName       String
+  shippingLine1      String
+  shippingLine2      String?
+  shippingCity       String
+  shippingRegion     String?
+  shippingPostalCode String?
+  shippingCountry    String            @default("GH")
+  currency           String            @default("GHS") @db.Char(3)
+  subtotalAmount     Int
+  totalAmount        Int
+  paidAt             DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  items              OrderItem[]
+  paymentSession     PaymentSession?
+
+  @@index([status, createdAt])
+  @@index([customerEmail])
+}
+
+model OrderItem {
+  id                 String   @id @default(cuid())
+  orderId            String
+  productId          String?
+  productName        String
+  unitPriceAmount    Int
+  currency           String   @db.Char(3)
+  quantity           Int
+  lineSubtotalAmount Int
+  createdAt          DateTime @default(now())
+  order              Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product            Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model PaymentSession {
+  id                 String               @id @default(cuid())
+  orderId            String               @unique
+  provider           String               @default("HUBTEL")
+  verificationToken  String               @unique
+  checkoutId         String?
+  checkoutUrl        String?
+  status             PaymentSessionStatus @default(INITIATED)
+  rawCallbackPayload Json?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  order              Order                @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model AnalyticsEvent {
+  id          String             @id @default(cuid())
+  type        AnalyticsEventType
+  referenceId String?
+  createdAt   DateTime           @default(now())
+
+  @@index([type, createdAt])
 }

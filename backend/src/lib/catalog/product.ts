@@ -137,6 +137,16 @@ export const productSelect = {
       lowStockThreshold: true,
     },
   },
+  images: {
+    select: {
+      id: true,
+      publicUrl: true,
+      altText: true,
+      sortOrder: true,
+    },
+    orderBy: { sortOrder: "asc" },
+    take: 1,
+  },
 } as const;
 
 type ProductSelectResult = {
@@ -160,6 +170,12 @@ type ProductSelectResult = {
     trackInventory: boolean;
     lowStockThreshold: number;
   } | null;
+  images: {
+    id: string;
+    publicUrl: string;
+    altText: string | null;
+    sortOrder: number;
+  }[];
 };
 
 export function toProductDto(input: ProductSelectResult) {
@@ -178,6 +194,13 @@ export function toProductDto(input: ProductSelectResult) {
     stockQuantity: input.inventory?.quantity ?? 0,
     trackInventory: input.inventory?.trackInventory ?? true,
     lowStockThreshold: input.inventory?.lowStockThreshold ?? 5,
+    primaryImage: input.images[0]
+      ? {
+          id: input.images[0].id,
+          url: input.images[0].publicUrl,
+          altText: input.images[0].altText,
+        }
+      : null,
     publishedAt: input.publishedAt ? input.publishedAt.toISOString() : null,
     archivedAt: input.archivedAt ? input.archivedAt.toISOString() : null,
     createdAt: input.createdAt.toISOString(),

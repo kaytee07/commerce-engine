@@ -10,7 +10,7 @@ const navigation = [
   { label: "Overview", href: "/admin" },
   { label: "Categories", href: "/admin/categories" },
   { label: "Products", href: "/admin/products" },
-  { label: "Orders", href: null },
+  { label: "Orders", href: "/admin/orders" },
 ];
 
 export function AdminShell({

@@ -4,8 +4,10 @@ import { cookies } from "next/headers";
 
 import type {
   AdminUser,
+  AnalyticsOverview,
   ApiResponse,
   Category,
+  OrderSummary,
   Product,
 } from "@/lib/admin/contracts";
 
@@ -66,6 +68,49 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   const result = (await response.json()) as ApiResponse<Product[]>;
+
+  if (!result.success) {
+    throw new Error(result.error.message);
+  }
+
+  return result.data;
+}
+
+export async function getOrders(): Promise<OrderSummary[]> {
+  const cookieHeader = (await cookies()).toString();
+  const response = await fetch(`${getBackendUrl()}/api/admin/orders`, {
+    headers: cookieHeader ? { cookie: cookieHeader } : undefined,
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("Orders could not be loaded.");
+  }
+
+  const result = (await response.json()) as ApiResponse<OrderSummary[]>;
+
+  if (!result.success) {
+    throw new Error(result.error.message);
+  }
+
+  return result.data;
+}
+
+export async function getAnalyticsOverview(): Promise<AnalyticsOverview> {
+  const cookieHeader = (await cookies()).toString();
+  const response = await fetch(
+    `${getBackendUrl()}/api/admin/analytics/overview`,
+    {
+      headers: cookieHeader ? { cookie: cookieHeader } : undefined,
+      cache: "no-store",
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("Analytics could not be loaded.");
+  }
+
+  const result = (await response.json()) as ApiResponse<AnalyticsOverview>;
 
   if (!result.success) {
     throw new Error(result.error.message);
