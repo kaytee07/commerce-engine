@@ -3,10 +3,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "P10Shop",
-    template: "%s | P10Shop",
+    default: "P10 Caps",
+    template: "%s | P10 Caps",
   },
-  description: "P10Shop storefront and administration workspace.",
+  description: "Shop everyday caps for every fit and every story at P10 Caps.",
 };
 
 export default function RootLayout({

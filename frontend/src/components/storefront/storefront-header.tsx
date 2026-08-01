@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { CartCount } from "@/components/storefront/cart-count";
 import { getCategories } from "@/lib/storefront/backend";
 import type { PublicCategory } from "@/lib/storefront/contracts";
@@ -15,7 +16,7 @@ export async function StorefrontHeader() {
   return (
     <>
       <p className="storefront-announcement">
-        Everyday goods, thoughtfully sourced —{" "}
+        Caps for every fit and every story —{" "}
         <Link href="/categories">shop the catalog</Link>
       </p>
       <header className="storefront-header">
@@ -23,8 +24,8 @@ export async function StorefrontHeader() {
           <nav className="storefront-nav" aria-label="Primary">
             <Link href="/categories">Shop all</Link>
           </nav>
-          <Link className="storefront-wordmark" href="/">
-            P10Shop
+          <Link className="storefront-wordmark" href="/" aria-label="P10 Caps home">
+            <BrandLogo priority />
           </Link>
           <nav className="storefront-header-actions" aria-label="Account">
             <Link href="/orders/lookup">Orders</Link>

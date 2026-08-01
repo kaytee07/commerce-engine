@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BrandCarousel } from "@/components/storefront/brand-carousel";
 import type { PublicCategory } from "@/lib/storefront/contracts";
 
 export function CategoryCard({ category }: { category: PublicCategory }) {
@@ -9,7 +10,7 @@ export function CategoryCard({ category }: { category: PublicCategory }) {
       href={`/categories/${category.slug}`}
     >
       <div className="storefront-category-card-media" aria-hidden="true">
-        <span>{category.name.charAt(0)}</span>
+        <BrandCarousel />
       </div>
       <h3>{category.name}</h3>
       {category.description ? <p>{category.description}</p> : null}

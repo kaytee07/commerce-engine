@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { LogoutButton } from "@/components/admin/logout-button";
 import type { AdminUser } from "@/lib/admin/contracts";
 
@@ -27,8 +28,7 @@ export function AdminShell({
       <aside className="admin-sidebar">
         <div>
           <Link className="admin-wordmark admin-shell-wordmark" href="/admin">
-            <span className="admin-wordmark-mark">L</span>
-            <span>P10Shop</span>
+            <BrandLogo />
           </Link>
           <nav className="admin-nav" aria-label="Admin navigation">
             <p>Workspace</p>
@@ -78,8 +78,7 @@ export function AdminShell({
       <section className="admin-content">
         <header className="admin-topbar">
           <Link className="admin-mobile-wordmark" href="/admin">
-            <span className="admin-wordmark-mark">L</span>
-            <strong>P10Shop</strong>
+            <BrandLogo />
           </Link>
           <div className="admin-topbar-status">
             <span className="admin-status-dot" aria-hidden="true" />

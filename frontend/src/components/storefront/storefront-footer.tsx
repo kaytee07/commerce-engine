@@ -1,16 +1,18 @@
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/brand-logo";
+
 export function StorefrontFooter() {
   return (
     <footer className="storefront-footer">
       <div className="storefront-footer-cols">
         <div className="storefront-footer-brand">
           <Link className="storefront-footer-wordmark" href="/">
-            P10Shop
+            <BrandLogo />
           </Link>
           <p>
-            Everyday goods, thoughtfully sourced. Browse the catalog and check
-            out in minutes.
+            Everyday caps, thoughtfully selected. Find your fit and check out
+            in minutes.
           </p>
         </div>
         <div>
@@ -28,7 +30,7 @@ export function StorefrontFooter() {
         </div>
       </div>
       <div className="storefront-footer-legal">
-        <p>&copy; {new Date().getFullYear()} P10Shop.</p>
+        <p>&copy; {new Date().getFullYear()} P10 Caps.</p>
       </div>
     </footer>
   );

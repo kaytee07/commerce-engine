@@ -35,12 +35,15 @@ export default async function HomePage() {
   return (
     <div className="storefront-home">
       <section className="storefront-hero">
-        <ProductMediaPlaceholder className="storefront-hero-visual" />
+        <ProductMediaPlaceholder
+          className="storefront-hero-visual"
+          priority
+        />
         <div className="storefront-hero-content">
-          <p className="storefront-eyebrow">P10Shop</p>
-          <h1>Everyday goods, thoughtfully sourced</h1>
+          <p className="storefront-eyebrow">P10 Caps</p>
+          <h1>The finishing touch, made effortless</h1>
           <p className="storefront-hero-copy">
-            Browse our current categories and featured products.
+            Everyday caps, selected for every fit and every story.
           </p>
           <Link href="/categories" className="storefront-hero-link">
             Shop now
