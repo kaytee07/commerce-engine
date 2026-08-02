@@ -20,6 +20,7 @@ export function ProductCard({ product }: { product: PublicProductSummary }) {
         className="storefront-product-card-media"
         badge={badge}
         image={product.primaryImage}
+        fallbackSeed={product.id}
       />
       <div className="storefront-product-card-body">
         <h3>{product.name}</h3>

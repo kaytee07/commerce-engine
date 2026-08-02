@@ -42,6 +42,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         className="storefront-product-detail-media"
         badge={badge}
         image={product.primaryImage}
+        fallbackSeed={product.id}
       />
       <div className="storefront-product-detail-body">
         <nav className="storefront-breadcrumb" aria-label="Breadcrumb">

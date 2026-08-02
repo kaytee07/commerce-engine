@@ -13,10 +13,14 @@ const slides = [
 export function BrandCarousel({
   className = "",
   priority = false,
+  startIndex = 0,
 }: {
   className?: string;
   priority?: boolean;
+  startIndex?: number;
 }) {
+  const normalizedStart = ((startIndex % slides.length) + slides.length) % slides.length;
+
   return (
     <div
       className={`brand-carousel ${className}`.trim()}
@@ -26,7 +30,10 @@ export function BrandCarousel({
       {slides.map((slide, index) => (
         <div
           className="brand-carousel-slide"
-          style={{ "--slide-index": index } as CSSProperties}
+          style={{
+            "--slide-index":
+              (index - normalizedStart + slides.length) % slides.length,
+          } as CSSProperties}
           key={slide.src}
         >
           <Image

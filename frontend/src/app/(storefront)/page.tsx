@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import { CategoryCard } from "@/components/storefront/category-card";
 import { ProductCard } from "@/components/storefront/product-card";
@@ -40,15 +41,22 @@ export default async function HomePage() {
           priority
         />
         <div className="storefront-hero-content">
-          <p className="storefront-eyebrow">P10 Caps</p>
-          <h1>The finishing touch, made effortless</h1>
+          <p className="storefront-eyebrow">The P10 edit · 2026</p>
+          <h1>Top off the look.</h1>
           <p className="storefront-hero-copy">
-            Everyday caps, selected for every fit and every story.
+            Curated caps for the days that call for something extra.
           </p>
           <Link href="/categories" className="storefront-hero-link">
-            Shop now
+            Shop the collection <span aria-hidden="true">↗</span>
           </Link>
+          <p className="storefront-hero-note">New shapes. Familiar favorites.</p>
         </div>
+      </section>
+
+      <section className="storefront-value-rail" aria-label="Why shop P10 Caps">
+        <p><span>01</span> Curated silhouettes</p>
+        <p><span>02</span> Everyday color</p>
+        <p><span>03</span> Easy checkout</p>
       </section>
 
       <div className="storefront-container">
@@ -87,6 +95,36 @@ export default async function HomePage() {
           )}
         </section>
       </div>
+
+      <section className="storefront-campaign">
+        <div className="storefront-campaign-image storefront-campaign-image-main">
+          <Image
+            src="/brand/caps-stacked.png"
+            alt="Four caps arranged in navy, charcoal, olive, and tan"
+            fill
+            sizes="55vw"
+          />
+        </div>
+        <div className="storefront-campaign-copy">
+          <p className="storefront-eyebrow">Built for rotation</p>
+          <h2>The one you reach for, every day.</h2>
+          <p>
+            Understated neutrals, confident details, and an easy fit—the right
+            cap does more with less.
+          </p>
+          <Link href="/categories">
+            Find your cap <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <div className="storefront-campaign-image storefront-campaign-image-detail">
+          <Image
+            src="/brand/cap-black.jpg"
+            alt="Black cap with tonal embroidery"
+            fill
+            sizes="24vw"
+          />
+        </div>
+      </section>
 
       <section className="storefront-editorial">
         <p className="storefront-eyebrow">Our promise</p>
